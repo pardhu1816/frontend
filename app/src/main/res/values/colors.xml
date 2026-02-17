@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="white">#FFFFFFFF</color>
+    <color name="black">#FF000000</color>
+    
+    <!-- Primary Colors -->
+    <color name="primary_blue">#2196F3</color>
+    <color name="primary_blue_dark">#1976D2</color>
+    <color name="primary_blue_light">#64B5F6</color>
+    
+    <!-- Accent Colors -->
+    <color name="accent_yellow">#FFC107</color>
+    <color name="accent_yellow_light">#FFD54F</color>
+    <color name="accent_orange">#FF9800</color>
+    <color name="accent_orange_light">#FFB74D</color>
+    
+    <!-- Alert Colors -->
+    <color name="alert_red">#F44336</color>
+    <color name="alert_red_light">#EF5350</color>
+    <color name="success_green">#4CAF50</color>
+    <color name="success_green_light">#66BB6A</color>
+    
+    <!-- Neutral Colors -->
+    <color name="gray_100">#F5F5F5</color>
+    <color name="gray_200">#EEEEEE</color>
+    <color name="gray_300">#E0E0E0</color>
+    <color name="gray_400">#BDBDBD</color>
+    <color name="gray_500">#9E9E9E</color>
+    <color name="gray_600">#757575</color>
+    <color name="gray_700">#616161</color>
+    <color name="gray_800">#424242</color>
+    <color name="gray_900">#212121</color>
+    
+    <!-- Background Colors -->
+    <color name="background_primary">#FFFFFF</color>
+    <color name="background_secondary">#F8F9FA</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_variant">#F5F5F5</color>
+    
+    <!-- Exercise Colors -->
+    <color name="exercise_red">#E53935</color>
+    <color name="exercise_blue">#1E88E5</color>
+    <color name="exercise_green">#43A047</color>
+    <color name="exercise_yellow">#FDD835</color>
+    <color name="exercise_purple">#8E24AA</color>
+    <color name="exercise_orange">#FB8C00</color>
+    <color name="exercise_pink">#D81B60</color>
+    <color name="exercise_teal">#00897B</color>
+</resources>
