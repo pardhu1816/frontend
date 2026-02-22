@@ -1,8 +1,8 @@
 $ErrorActionPreference = "Stop"
 
 $source = "$PSScriptRoot\backend\visual_motor_api"
-$dest = "C:\xampp\htdocs\visual_motor_api"
-$mysqlPath = "C:\xampp\mysql\bin\mysql.exe"
+$dest = "C:\xampppp\htdocs\visual_motor_api"
+$mysqlPath = "C:\xampppp\mysql\bin\mysql.exe"
 $sqlFile = "$source\api\db_schema.sql"
 
 Write-Host "Setting up Visual Motor Trainer Backend..."
@@ -21,12 +21,12 @@ Write-Host "Setting up Database..."
 if (Test-Path $mysqlPath) {
     try {
         # Check if mysql is running
-        $service = Get-Service -Name "mysql" -ErrorAction SilentlyContinue
-        if ($service -and $service.Status -ne 'Running') {
-             Write-Host "MySQL service is not running. Attempting to start..."
-             Start-Service -Name "mysql"
-             Start-Sleep -Seconds 5
-        }
+        # $service = Get-Service -Name "mysql" -ErrorAction SilentlyContinue
+        # if ($service -and $service.Status -ne 'Running') {
+        #     Write-Host "MySQL service is not running. Attempting to start..."
+        #     Start-Service -Name "mysql"
+        #     Start-Sleep -Seconds 5
+        # }
 
         # Run SQL import
         # Note: Default XAMPP root has no password. If it has, this will fail and ask for password.
@@ -34,14 +34,17 @@ if (Test-Path $mysqlPath) {
         
         if ($LASTEXITCODE -eq 0) {
             Write-Host "Database schema imported successfully."
-        } else {
+        }
+        else {
             Write-Warning "Failed to import database schema. Please import '$sqlFile' manually using phpMyAdmin."
         }
-    } catch {
+    }
+    catch {
         Write-Warning "Error setting up database: $_"
         Write-Warning "Please import '$sqlFile' manually."
     }
-} else {
+}
+else {
     Write-Warning "MySQL executable not found at $mysqlPath. Please import '$sqlFile' manually."
 }
 

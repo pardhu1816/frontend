@@ -14,8 +14,9 @@ import java.util.concurrent.TimeUnit
  */
 object RetrofitClient {
 
-    // IMPORTANT: If using a real phone, replace 10.0.2.2 with your PC's IP address!
-    private const val BASE_URL = "http://10.0.2.2/visual_motor_api/api/"
+    // Using ADB reverse port forwarding for physical device via USB
+    // Run this in terminal: "adb reverse tcp:8080 tcp:80"
+    private const val BASE_URL = "http://localhost:8080/visual_motor_api/api/"
 
     private var authToken: String? = null
 

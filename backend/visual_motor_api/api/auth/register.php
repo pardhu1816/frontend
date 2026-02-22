@@ -36,18 +36,18 @@ $createdAt = time() * 1000;
 try {
     $conn->beginTransaction();
 
-    // Insert user into users table with all details
-    $stmt = $conn->prepare("INSERT INTO users (email, password_hash, fullName, phoneNumber, role, createdAt) VALUES (?, ?, ?, ?, ?, ?)");
-    if ($stmt->execute([$email, $password_hash, $fullName, $phoneNumber, $role, $createdAt])) {
+    // Insert user into users table
+    $stmt = $conn->prepare("INSERT INTO users (email, password_hash, role) VALUES (?, ?, ?)");
+    if ($stmt->execute([$email, $password_hash, $role])) {
         $userId = $conn->lastInsertId();
         
         // Create corresponding profile entry
         if ($role === 'patient') {
-            $stmtProfile = $conn->prepare("INSERT INTO patient_profiles (user_id) VALUES (?)");
-            $stmtProfile->execute([$userId]);
+            $stmtProfile = $conn->prepare("INSERT INTO patient_profiles (user_id, full_name) VALUES (?, ?)");
+            $stmtProfile->execute([$userId, $fullName]);
         } else {
-            $stmtProfile = $conn->prepare("INSERT INTO doctor_profiles (user_id) VALUES (?)");
-            $stmtProfile->execute([$userId]);
+            $stmtProfile = $conn->prepare("INSERT INTO doctor_profiles (user_id, full_name) VALUES (?, ?)");
+            $stmtProfile->execute([$userId, $fullName]);
         }
         
         $conn->commit();

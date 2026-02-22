@@ -22,7 +22,7 @@ if (empty($email) || empty($password)) {
 
 try {
     // Fetch user with their profile details to provide a full response
-    $stmt = $conn->prepare("SELECT id, email, password_hash, fullName, phoneNumber, role, isVerified, createdAt, lastLoginAt FROM users WHERE email = ?");
+    $stmt = $conn->prepare("SELECT id, email, password_hash, role, created_at FROM users WHERE email = ?");
     $stmt->execute([$email]);
 
     if ($stmt->rowCount() > 0) {
@@ -33,22 +33,34 @@ try {
 
             // Generate a simple API token
             $token = generateToken($user['id'], $user['role']);
-
-            // Update last login time
-            $updateLogin = $conn->prepare("UPDATE users SET lastLoginAt = ? WHERE id = ?");
             $currentTime = time() * 1000; // Convert to milliseconds for Android compatibility
-            $updateLogin->execute([$currentTime, $user['id']]);
+
+            // Fetch profile data to get fullName
+            $fullName = '';
+            if ($user['role'] === 'patient') {
+                $profStmt = $conn->prepare("SELECT full_name FROM patient_profiles WHERE user_id = ?");
+                $profStmt->execute([$user['id']]);
+                if ($profStmt->rowCount() > 0) {
+                    $fullName = $profStmt->fetchColumn();
+                }
+            } else {
+                $profStmt = $conn->prepare("SELECT full_name FROM doctor_profiles WHERE user_id = ?");
+                $profStmt->execute([$user['id']]);
+                if ($profStmt->rowCount() > 0) {
+                    $fullName = $profStmt->fetchColumn();
+                }
+            }
 
             // Prepare response data matching Android UserResponse class
             $responseData = [
                 'id' => (int)$user['id'],
                 'email' => $user['email'],
-                'full_name' => $user['fullName'] ?? 'User',
-                'phone_number' => $user['phoneNumber'] ?? '',
+                'full_name' => $fullName ?? 'User',
+                'phone_number' => '', // Not stored in schema
                 'role' => $user['role'],
-                'is_verified' => (bool)$user['isVerified'],
+                'is_verified' => true, // Mocking as it's missing from DB schema
                 'api_token' => $token,
-                'created_at' => (int)$user['createdAt'],
+                'created_at' => strtotime($user['created_at']) * 1000,
                 'last_login_at' => $currentTime
             ];
 
