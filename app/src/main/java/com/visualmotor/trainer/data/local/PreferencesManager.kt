@@ -24,6 +24,8 @@ class PreferencesManager(private val context: Context) {
         private val IS_LOGGED_IN = booleanPreferencesKey("is_logged_in")
         private val USER_ROLE = stringPreferencesKey("user_role")
         private val API_TOKEN = stringPreferencesKey("api_token")
+        private val SAVED_EMAIL = stringPreferencesKey("saved_email")
+        private val SAVED_PASSWORD = stringPreferencesKey("saved_password")
         
         // App state keys
         private val IS_FIRST_LAUNCH = booleanPreferencesKey("is_first_launch")
@@ -57,6 +59,8 @@ class PreferencesManager(private val context: Context) {
     val isLoggedIn: Flow<Boolean> = dataStore.data.map { it[IS_LOGGED_IN] ?: false }
     val userRole: Flow<String?> = dataStore.data.map { it[USER_ROLE] }
     val authToken: Flow<String?> = dataStore.data.map { it[API_TOKEN] }
+    val savedEmail: Flow<String?> = dataStore.data.map { it[SAVED_EMAIL] }
+    val savedPassword: Flow<String?> = dataStore.data.map { it[SAVED_PASSWORD] }
     
     suspend fun setCurrentUser(userId: Long, role: String, token: String? = null) {
         dataStore.edit { preferences ->
@@ -64,6 +68,13 @@ class PreferencesManager(private val context: Context) {
             preferences[IS_LOGGED_IN] = true
             preferences[USER_ROLE] = role
             token?.let { preferences[API_TOKEN] = it }
+        }
+    }
+    
+    suspend fun saveCredentials(email: String, password: String) {
+        dataStore.edit { preferences ->
+            preferences[SAVED_EMAIL] = email
+            preferences[SAVED_PASSWORD] = password
         }
     }
     

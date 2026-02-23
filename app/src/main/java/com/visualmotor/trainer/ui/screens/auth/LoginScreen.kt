@@ -52,6 +52,18 @@ fun LoginScreen(
     val scope = rememberCoroutineScope()
     val app = VisualMotorTrainerApp.instance
     
+    // Auto-fill saved credentials on launch
+    LaunchedEffect(Unit) {
+        app.preferencesManager.savedEmail.collect { savedE ->
+            if (!savedE.isNullOrEmpty() && email.isEmpty()) email = savedE
+        }
+    }
+    LaunchedEffect(Unit) {
+        app.preferencesManager.savedPassword.collect { savedP ->
+            if (!savedP.isNullOrEmpty() && password.isEmpty()) password = savedP
+        }
+    }
+    
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -169,6 +181,8 @@ fun LoginScreen(
                         isLoading = false
                         
                         result.onSuccess { user ->
+                            // Save credentials successfully used
+                            app.preferencesManager.saveCredentials(email, password)
                             profileViewModel.loadProfile()
                             onLoginSuccess(user.role == UserRole.PATIENT)
                         }.onFailure { exception ->
