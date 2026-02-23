@@ -294,6 +294,24 @@ class UserRepository(
      * Update patient profile.
      */
     suspend fun updatePatientProfile(profile: PatientProfile) {
+        if (NetworkUtils.isNetworkAvailable(context)) {
+            try {
+                val request = PatientProfileRequest(
+                    userId = profile.userId,
+                    age = profile.age,
+                    gender = profile.gender.name,
+                    medicalConditions = profile.medicalConditions.map { it.name },
+                    therapyGoals = profile.therapyGoals.map { it.name }
+                )
+                val response = apiService.updatePatientProfile(request)
+                if (!response.isSuccessful || response.body()?.success != true) {
+                    throw Exception("Failed to update patient profile on server")
+                }
+            } catch (e: Exception) {
+                Log.e(TAG, "API update patient profile failed", e)
+                throw e
+            }
+        }
         patientProfileDao.updateProfile(profile)
     }
     
@@ -349,6 +367,24 @@ class UserRepository(
      * Update doctor profile.
      */
     suspend fun updateDoctorProfile(profile: DoctorProfile) {
+        if (NetworkUtils.isNetworkAvailable(context)) {
+            try {
+                val request = DoctorProfileRequest(
+                    userId = profile.userId,
+                    specialization = profile.specialization,
+                    licenseNumber = profile.licenseNumber ?: "",
+                    hospitalAffiliation = profile.hospitalAffiliation ?: "",
+                    yearsOfExperience = profile.yearsOfExperience
+                )
+                val response = apiService.updateDoctorProfile(request)
+                if (!response.isSuccessful || response.body()?.success != true) {
+                    throw Exception("Failed to update doctor profile on server")
+                }
+            } catch (e: Exception) {
+                Log.e(TAG, "API update doctor profile failed", e)
+                throw e
+            }
+        }
         doctorProfileDao.updateProfile(profile)
     }
 }
