@@ -21,6 +21,15 @@ if (empty($email) || empty($password)) {
     sendResponse(false, 'Email and password are required', null, 400);
 }
 
+// Validate email format
+if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    sendResponse(false, 'Invalid email format', null, 400);
+}
+
+// Validate strong password (min 8 chars, 1 uppercase, 1 lowercase, 1 number, 1 special character)
+if (!preg_match('/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/', $password)) {
+    sendResponse(false, 'Password must be at least 8 characters long and contain at least one uppercase letter, one lowercase letter, one number, and one special character', null, 400);
+}
 // Check if user exists
 $stmt = $conn->prepare("SELECT id FROM users WHERE email = ?");
 $stmt->execute([$email]);
